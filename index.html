@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+</head>
+<body>
+
+  <h1>bilet 1.1</h1>
+  <h1 id="b1_1"></h1>
+
+  <h1>bilet 1.2</h1>
+  <h2>PUSH</h2>
+  <p id="b1_2_npush"></p>
+  <p id="b1_2_push"></p>
+  <h2>POP</h2>
+  <p id="b1_2_npop"></p>
+  <p id="b1_2_pop"></p>
+  <h2>REDUCE</h2>
+  <p id="b1_2_nreduce"></p>
+  <p id="b1_2_reduce"></p>
+
+  <h1>bilet 1.3</h1>
+  <input type="number" id="b1_3_num" onkeydown="b1_3_niilber(event)">
+  <p>Нийлбэр: <span id="b1_3_hariu"></span></p>
+
+  <h1>bilet 1.4</h1>
+  <h1 id="b1_4_n"></h1>
+  <h1 id="b1_4_out"></h1>
+  <hr>
+
+  <h1>bilet 2.1</h1>
+  <p id="b2_1_too"></p>
+  <h1>Хамгийн их: <span id="b2_1_max"></span></h1>
+  <h1>Хамгийн бага: <span id="b2_1_min"></span></h1>
+
+  <h1>bilet 2.3</h1>
+  <div id="b2_3_box" style="width: 100px; height: 100px; background: red;"></div>
+  <button onclick="b2_3_ungu()">Цэнхэр болгох</button>
+
+  <h1>bilet 2.4</h1>
+  <h1 id="b2_4_out"></h1>
+  <hr>
+
+  <h1>bilet 3.1</h1>
+  <h2 id="b3_1_too"></h2>
+  <h1 id="b3_1_ih" style="color: green;"></h1>
+
+  <h1>bilet 3.2</h1>
+  <p id="b3_2_slice"></p>
+  <p id="b3_2_splice"></p>
+
+  <h1>bilet 3.4</h1>
+  <button onclick="b3_4_davtah()">Эхлүүлэх (stop гэвэл зогсоно)</button>
+  <p id="b3_4_out"></p>
+  <hr>
+
+  <h1>bilet 4.1</h1>
+  <h2 id="b4_1_too"></h2>
+  <h1 id="b4_1_baga" style="color: red;"></h1>
+
+  <h1>bilet 4.2</h1>
+  <p id="b4_2_unshift"></p>
+  <p id="b4_2_shift"></p>
+  <p id="b4_2_last"></p>
+  <hr>
+
+  <h1>bilet 5.1</h1>
+  <h2 id="b5_1_anhnii"></h2>
+  <h1 id="b5_1_solison" style="color: red;"></h1>
+
+  <h1>bilet 5.4</h1>
+  <pre id="b5_4_zagvar"></pre>
+  <hr>
+
+  <h1>bilet 6.3</h1>
+  <input type="number" id="b6_3_num" onkeydown="b6_3_urjver(event)">
+  <p>Үржвэр: <span id="b6_3_hariu"></span></p>
+
+  <h1>bilet 6.4</h1>
+  <pre id="b6_4_zagvar"></pre>
+
+  <script>
+    let arr1 = [];
+    for (let i = 0; i < 10; i++) {
+      arr1.push(Math.floor(Math.random() * 100) + 1);
+    }
+    document.getElementById("b1_1").innerHTML = arr1;
+
+    let fruits = ["Алим", "Гадил"];
+    document.getElementById("b1_2_npush").innerHTML = fruits;
+    fruits.push("Жүрж");
+    document.getElementById("b1_2_push").innerHTML = fruits;
+
+    document.getElementById("b1_2_npop").innerHTML = fruits;
+    fruits.pop();
+    document.getElementById("b1_2_pop").innerHTML = fruits;
+
+    let nums1 = [10, 20, 30, 40];
+    document.getElementById("b1_2_nreduce").innerHTML = nums1;
+    let niilberRed = nums1.reduce(function(a, b) {
+      return a + b;
+    }, 0);
+    document.getElementById("b1_2_reduce").innerHTML = niilberRed;
+
+    let input13 = document.getElementById("b1_3_num");
+    let k13 = 0;
+    function b1_3_niilber(event) {
+      if (event.key === "Enter") {
+        k13 += parseInt(input13.value);
+        document.getElementById("b1_3_hariu").textContent = k13;
+        input13.value = "";
+      }
+    }
+
+    let ug14 = "javascript";
+    let shine14 = "";
+    document.getElementById("b1_4_n").innerHTML = ug14;
+    for (let x in ug14) {
+      if (ug14[x] == "a") {
+        shine14 += "f";
+      } else {
+        shine14 += ug14[x];
+      }
+    }
+    document.getElementById("b1_4_out").innerHTML = shine14;
+
+    let arr2 = [];
+    for (let i = 0; i < 10; i++) {
+      arr2.push(Math.floor(Math.random() * 100) + 1);
+    }
+    let ih2 = arr2[0];
+    let baga2 = arr2[0];
+    for (let i = 1; i < arr2.length; i++) {
+      if (arr2[i] > ih2) {
+        ih2 = arr2[i];
+      }
+      if (arr2[i] < baga2) {
+        baga2 = arr2[i];
+      }
+    }
+    document.getElementById("b2_1_too").innerHTML = arr2;
+    document.getElementById("b2_1_max").innerHTML = ih2;
+    document.getElementById("b2_1_min").innerHTML = baga2;
+
+    function b2_3_ungu() {
+        let bluecount = 0
+        let d = document.getElementById("b2_3_box");
+            d.style.backgroundColor = "blue"
+            bluecount +=1
+            if (bluecount % 2 === 0){
+            d.style.backgroundColor = "red"
+            }
+        }
+    
+
+    let shine24 = "";
+    for (let useg of "javascript") {
+      if (useg != "a") {
+        shine24 += useg;
+      }
+    }
+    document.getElementById("b2_4_out").innerHTML = shine24;
+
+    let too3a = Math.floor(Math.random() * 6) + 1;
+    let too3b = Math.floor(Math.random() * 6) + 1;
+    document.getElementById("b3_1_too").innerHTML = too3a + ", " + too3b;
+    if (too3a > too3b) {
+      document.getElementById("b3_1_ih").innerHTML = too3a;
+    } else {
+      document.getElementById("b3_1_ih").innerHTML = too3b;
+    }
+
+    let sarSlice = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    let idxAug = sarSlice.indexOf("Aug");
+    let tasalsan = sarSlice.slice(idxAug, idxAug + 4);
+    document.getElementById("b3_2_slice").innerHTML = "slice: " + tasalsan;
+
+    let sarSplice = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    let hasagdsanSar = sarSplice.splice(idxAug, 4);
+    document.getElementById("b3_2_splice").innerHTML = "splice: " + hasagdsanSar;
+
+    function b3_4_davtah() {
+      let utga = prompt("Утга бич ('stop' гэвэл зогсоно):");
+      let jagsaalt = [];
+      while (utga != null && utga != "stop") {
+        jagsaalt.push(utga);
+        utga = prompt("Дахин бич ('stop' гэвэл зогсоно):");
+      }
+      document.getElementById("b3_4_out").innerHTML = jagsaalt;
+    }
+
+    let too4a = Math.floor(Math.random() * 20) + 1;
+    let too4b = Math.floor(Math.random() * 20) + 1;
+    document.getElementById("b4_1_too").innerHTML = too4a + ", " + too4b;
+    if (too4a < too4b) {
+      document.getElementById("b4_1_baga").innerHTML = too4a;
+    } else {
+      document.getElementById("b4_1_baga").innerHTML = too4b;
+    }
+
+    let arr4 = ["a", "b", "a", "c"];
+    arr4.unshift("ehlel");
+    document.getElementById("b4_2_unshift").innerHTML = "unshift дараа: " + arr4;
+    let ehnii = arr4.shift();
+    document.getElementById("b4_2_shift").innerHTML = "shift хассан утга: " + ehnii + " | үлдсэн: " + arr4;
+    let suuliinIdx = arr4.lastIndexOf("a");
+    document.getElementById("b4_2_last").innerHTML = "lastIndexOf('a'): " + suuliinIdx;
+
+    let arr5 = [];
+    for (let i = 0; i < 10; i++) {
+      arr5.push(Math.floor(Math.random() * 100) + 1);
+    }
+    document.getElementById("b5_1_anhnii").innerHTML = arr5;
+
+    let minIdx = 0;
+    let maxIdx = 0;
+    for (let i = 1; i < arr5.length; i++) {
+      if (arr5[i] < arr5[minIdx]) {
+        minIdx = i;
+      }
+      if (arr5[i] > arr5[maxIdx]) {
+        maxIdx = i;
+      }
+    }
+    let tur5 = arr5[minIdx];
+    arr5[minIdx] = arr5[maxIdx];
+    arr5[maxIdx] = tur5;
+    document.getElementById("b5_1_solison").innerHTML = arr5;
+
+    let zagvar5 = "";
+    for (let i = 1; i <= 9; i++) {
+      for (let j = 1; j <= i; j++) {
+        zagvar5 += i;
+      }
+      zagvar5 += "\n";
+    }
+    document.getElementById("b5_4_zagvar").textContent = zagvar5;
+
+    let input63 = document.getElementById("b6_3_num");
+    let urj63 = 1;
+    function b6_3_urjver(event) {
+      if (event.key === "Enter") {
+        urj63 = urj63 * parseInt(input63.value);
+        document.getElementById("b6_3_hariu").textContent = urj63;
+        input63.value = "";
+      }
+    }
+
+    let mur64 = "123456789";
+    let zagvar6 = "";
+    for (let i = mur64.length; i >= 1; i--) {
+      zagvar6 += mur64.slice(0, i) + "\n";
+    }
+    document.getElementById("b6_4_zagvar").textContent = zagvar6;
+  </script>
+</body>
+</html>
